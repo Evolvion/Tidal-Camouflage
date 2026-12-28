@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="description" content="Compare two stars with a shared mantle. Use one tidal measurement to bound the first density difference, and explore how the bound sharpens.">
+  <meta name="referrer" content="no-referrer">
+  <title>Tidal camouflage · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/main.css">
+  <script defer src="guide/main-data.js"></script>
+  <script defer src="guide/main.js"></script>
+</head>
+<body class="tg-home">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="8" ry="15" transform="rotate(45 18 18)"/>
+        <path d="M7.4 28.6 28.6 7.4"/><circle cx="23.3" cy="12.7" r="3" fill="#b14b23" stroke="none"/>
+      </svg>
+      Tidal camouflage
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="#simulator">Simulator</a>
+      <a href="#resolution">Resolution</a>
+      <a href="#core">Core</a>
+      <a href="#proof">Proof guide</a>
+      <a href="#lean">Lean</a>
+    </nav>
+    <a class="tg-pdf" href="Tidal-Camouflage.pdf">Paper PDF</a>
+  </div>
+</header>
+<main id="content" class="tg-wrap" tabindex="-1">
+  <section class="intro" aria-labelledby="headline">
+    <div><p class="kicker">Jan Vorel <span>28 December 2026</span></p>
+      <h1 id="headline">What can a fluid <em>mantle hide?</em></h1>
+    </div>
+    <div class="lead">
+      <p>Two stars have the same mass and the same outer layers. How far inward can they agree? A difference in just one tidal response puts a limit on that depth, even with an error bar.</p>
+      <p><a href="Tidal-Camouflage.pdf#page=1">Read Theorem 1</a> <span>·</span> <a href="#proof">Follow the proof</a></p>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to run the simulator. The <a href="#proof">proof guide</a> and <a href="Tidal-Camouflage.pdf">paper</a> are available offline.</p></noscript>
+  <p id="data-error" role="alert" hidden>Keep the guide folder beside index.html to load the numerical examples. The <a href="Tidal-Camouflage.pdf#page=5">table in Section 5</a> gives the jump results.</p>
+  <section id="simulator" aria-labelledby="model-title">
+    <div class="lab">
+      <div class="sky">
+        <div class="row skybar">
+          <h2 id="model-title">A buried density change</h2>
+          <div class="modes" role="group" aria-label="Shape of the density difference">
+            <button type="button" data-profile="0" aria-pressed="true">Jump</button>
+            <button type="button" data-profile="1" aria-pressed="false">Linear taper</button>
+          </div>
+        </div>
+        <div class="scene">
+          <canvas width="840" height="840" id="star" role="img" aria-label="Cross section of the common mantle. A solid ring marks the inferred lower radius, a dashed ring the true edge and a diamond the proposed edge."></canvas>
+          <svg id="profile" viewBox="0 0 330 282" role="img" aria-labelledby="curve-title curve-desc">
+            <title id="curve-title">Radius bound by tidal degree</title>
+            <desc id="curve-desc">Select a point along the curve to inspect that degree.</desc>
+            <defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8be80" stop-opacity=".34"/><stop offset="1" stop-color="#f8be80" stop-opacity="0"/></linearGradient></defs>
+            <g id="plot"></g>
+          </svg>
+        </div>
+        <div class="legend"><span>Lower bound</span><span>True edge</span><span>Test radius</span></div>
+        <div class="shell">
+          <div class="row"><label for="degree">Tidal degree <i>ℓ</i></label><output id="degree-out" for="degree">20</output></div>
+          <input id="degree" type="range" min="0" max="50" value="0" step="1" aria-describedby="degree-help">
+          <div class="ticks" id="degree-help" role="group" aria-label="Jump to a sampled degree">
+            <button type="button" data-degree="20">20</button><button type="button" data-degree="40">40</button>
+            <button type="button" data-degree="80">80</button><button type="button" data-degree="160">160</button>
+            <button type="button" data-degree="320">320</button><button type="button" data-degree="640">640</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row"><p class="eyebrow">One measurement</p><button class="reset" id="reset" type="button">Reset</button></div>
+        <div class="row"><label for="noise">Error on the difference <i>σ / |d|</i></label><output for="noise" id="noise-out">0%</output></div>
+        <input type="range" id="noise" min="0" max="100" step="1" value="0">
+        <div class="row ends"><span>Exact</span><span>Includes zero</span></div>
+        <dl>
+          <div><dt>Relative signal <i>|d| / 𝒦<sub>ℓ,1</sub></i></dt><dd id="fraction">—</dd></div>
+          <div><dt>True edge <i>s<sub>∗</sub> / M</i></dt><dd id="edge">1.251058</dd></div>
+          <div class="on"><dt>Lower bound <i>L<sub>ℓ</sub> / M</i></dt><dd id="lower">—</dd></div>
+          <div><dt>Gap to the edge</dt><dd id="gap">—</dd></div>
+        </dl>
+        <div class="check">
+          <div class="row"><label for="trial">Test inner edge <i>s / M</i></label><output for="trial" id="trial-out">1.10</output></div>
+          <input type="range" id="trial" min="0.70" max="1.50" value="1.10" step=".01">
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <details class="method">
+      <summary>How to read the star and the measurement</summary>
+      <div class="pair">
+        <div><h3>The two profiles</h3>
+          <p>Density decreases in steps from the center. For the jump, the three shells have densities (16, 16, 8) / 9 in one star and (44, 12, 8) / 9 in the other, in units of the mean density. The shells meet at <i>R</i>/4 and <i>R</i>/2. Both stars enclose 2<i>M</i>/9 at <i>R</i>/2 and share the same outer fluid. The taper changes the first star so that the difference goes to zero at the join.</p>
+          <p>The disk uses isotropic radius <i>s</i>. Teal shows the shared mantle, and warm colors illustrate how the contrast begins. The true edge is at <i>s</i><sub>∗</sub> = 1.251058<i>M</i> and the surface is at 2.914214<i>M</i>. Both stars have areal radius <i>R</i> = 4<i>M</i>. Select a point on the disk to test an inner radius between 0.70<i>M</i> and 1.50<i>M</i>.</p>
+          <p>For the jump, the difference is 1.39% of the first star’s Love number at degree 2. At degree 20 the fraction is only 2.62 × 10<sup>−16</sup>. A fixed percentage error on either full response can hide this signal.</p>
+        </div>
+        <div><h3>The bound from one tide</h3>
+          <p>Here <i>d</i> is the measured difference of two electric Love numbers at degree <i>ℓ</i>. The slider sets an error bar on that difference, centered on its model value. The width <i>W</i> comes from the exterior alone.</p>
+          <div class="equation"><i>L<sub>ℓ</sub></i> = <i>s<sub>R</sub></i> [max(0, |<i>d</i>| − <i>σ</i>) / <i>W</i>]<sup>1/(2ν)</sup></div>
+          <p>Here <i>ν</i> = √((<i>ℓ</i> − 1)(<i>ℓ</i> + 2)) and <i>s<sub>R</sub></i> is the surface radius. A proposed common mantle from <i>s</i> to the surface is ruled out when <i>s</i> is less than <i>L<sub>ℓ</sub></i>.</p>
+          <p>The curve joins 51 calculated degrees on a logarithmic axis. Select a point to use just that measurement. The test compares the proposed inner edge to <i>L<sub>ℓ</sub></i>, without using the true edge. <a href="Tidal-Camouflage.pdf#page=1">See Eq. (1)</a> or <a href="checks/density.py">inspect the calculation</a>.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="block pair" id="resolution" aria-labelledby="resolution-title">
+    <div>
+      <p class="eyebrow">Resolution · Equation 16</p>
+      <h2 id="resolution-title">Why a jump is <em>easier to see</em></h2>
+      <p>Both examples first differ at the same radius. Just inside it, the jump already has a finite size. The taper starts at zero. At a given degree, the taper leaves more uncertainty about the location.</p>
+      <div class="equation">1 − <i>L<sub>ℓ</sub></i> / <i>s</i><sub>∗</sub> ∼ (1 + <i>β</i>) log(2<i>ℓ</i>) / (2<i>ℓ</i>)</div>
+      <p>With exact data the gap for the taper (<i>β</i> = 1) approaches twice the gap for the jump (<i>β</i> = 0).</p>
+      <p class="muted">What if we also know that the two interior slopes satisfy |log(<i>y</i>₂/<i>y</i>₁)| ≤ 1/<i>ν</i> at the edge? For a jump this reduces the gap to order 1/<i>ℓ</i>. The simulator above uses only the measured difference. <a href="Tidal-Camouflage.pdf#page=6">Read the calculation</a>.</p>
+    </div>
+    <div class="observations">
+      <div class="row"><h3>Choose a degree <i>ℓ</i></h3><span>Exact data</span></div>
+      <div class="choices" role="group" aria-label="Degree for comparing resolutions">
+        <button type="button" data-compare="20" aria-pressed="true">20</button><button type="button" data-compare="80">80</button>
+        <button type="button" data-compare="320">320</button><button type="button" data-compare="640">640</button>
+        <button type="button" data-compare="limit">Limit</button>
+      </div>
+      <div class="bars">
+        <div class="row"><span>Density jump</span><strong id="jump-gap"></strong></div>
+        <div class="track"><span id="jump-bar"></span></div>
+        <div class="row"><span>Linear taper</span><strong id="taper-gap"></strong></div>
+        <div class="track"><span id="taper-bar"></span></div>
+      </div>
+      <div class="estimate"><strong id="gap-ratio">—</strong> <span>taper gap / jump gap</span></div>
+      <p id="resolution-note" aria-live="polite"></p>
+      <div class="prior">
+        <div class="row"><span>Jump with slope bound</span><strong id="prior-gap">—</strong></div>
+        <div class="track"><span id="prior-bar"></span></div>
+        <p id="prior-note" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pair" id="core" aria-labelledby="core-title">
+    <div>
+      <p class="eyebrow">A fixed mantle · Theorem 2</p>
+      <h2 id="core-title">Can the core <em>cancel the tide?</em></h2>
+      <p>This separate example uses a uniform mantle from <i>R</i>/2 to <i>R</i>. Clamp its inner boundary, then let the core move it. At high degree this change is exponentially small compared with the mantle’s response.</p>
+      <div class="equation">(<i>𝒦<sub>ℓ</sub></i> − <i>𝒦<sub>ℓ,D</sub></i>) / (<i>s<sub>b</sub></i> / <i>M</i>)<sup>2ℓ+1</sup> → <i>c</i></div>
+      <p class="muted">The slider fixes the mix of displacement and slope at the inner boundary. The <a href="Tidal-Camouflage.pdf#page=4">reciprocal interface model</a> allows more general laws. Every limiting value lies between zero and one. A finite set of degrees can still be matched exactly. Applying this model to an elastic solid requires a separate derivation.</p>
+    </div>
+    <div class="observations">
+      <div class="row"><h3>Boundary setting <i>c</i></h3><output for="boundary" id="boundary-out">0.50</output></div>
+      <input id="boundary" type="range" min="0" max="1" step=".01" value=".50" aria-label="Boundary setting c">
+      <div class="row ends"><span>Clamped</span><span>Free</span></div>
+      <div class="choices" role="group" aria-label="Degree for the core response">
+        <button type="button" data-core="2" aria-pressed="true">2</button><button type="button" data-core="10">10</button>
+        <button type="button" data-core="40">40</button><button type="button" data-core="160">160</button>
+        <button type="button" data-core="640">640</button><button type="button" data-core="limit">Limit</button>
+      </div>
+      <div class="row"><span>Scaled change from clamping</span><strong id="effect">—</strong></div>
+      <svg id="gauge" viewBox="0 0 400 72" role="img" aria-label="Scaled effect of the core and its limiting value"></svg>
+      <p id="core-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block" id="proof" aria-labelledby="proof-title">
+    <p class="eyebrow">Proof guide · Theorems 1 and 2</p>
+    <h2 id="proof-title">From the surface <em>to the first difference</em></h2>
+    <p>Each step links to the argument in the paper and the corresponding Lean source.</p>
+    <div id="steps">
+      <details open><summary><span>01</span> Compare the stars on one sphere</summary>
+        <p>Take a sphere outside both objects. If the stars have different radii, the first density difference is at the larger surface. A buried edge requires a common surface. The growing and decaying vacuum solutions convert the logarithmic slope on the sphere into a Love number. At a given mass, radius and degree the full range of responses for nonnegative slopes has width <i>W<sub>ℓ</sub></i>.</p>
+        <p><a href="Tidal-Camouflage.pdf#page=2">Exterior modes · Eq. (6)</a> · <a href="lean/TidalCamouflage/VacuumSigns.lean">Vacuum signs</a> · <a href="lean/TidalCamouflage/Window.lean">Response width</a></p></details>
+      <details><summary><span>02</span> Bound the depth of a shared layer</summary>
+        <p>Passing through a common outer layer of logarithmic depth <i>b</i> reduces the range of possible responses to at most <i>W<sub>ℓ</sub></i> exp(−2<i>νb</i>), where <i>ν</i> = √((<i>ℓ</i> − 1)(<i>ℓ</i> + 2)). The smallest signal consistent with the error bar must fit in this range. Inverting that inequality gives the lower radius in the simulator.</p>
+        <p>For positive inner slopes, Eq. (8a) multiplies the width bound by tanh(|log(<i>y</i>₂/<i>y</i>₁)| / 4). The slopes are hidden at the unknown edge. Only an independent bound on their ratio lets us use this improvement. For |log(<i>y</i>₂/<i>y</i>₁)| ≤ 1/<i>ν</i>, the conditional radius is <i>L<sub>ℓ</sub></i>[1] = <i>L<sub>ℓ</sub></i> (4<i>ν</i>)<sup>1/(2ν)</sup>.</p>
+        <p><a href="Tidal-Camouflage.pdf#page=3">Transmission · Section 3</a> · <a href="lean/TidalCamouflage/FiniteRadius.lean">Finite radius</a> · <a href="lean/TidalCamouflage/SlopeContrast.lean">Slope factor</a> · <a href="#simulator">Try the test</a></p></details>
+      <details><summary><span>03</span> Locate the outermost density change</summary>
+        <p>The contrast becomes a weighted integral over depth. A kernel preserves the first point where the densities differ, even if the sign changes repeatedly. The even degrees give enough samples to locate that point. With exact data, keeping the largest bound seen so far recovers the radius from below.</p>
+        <p><a href="Tidal-Camouflage.pdf#page=5">Local inverse formula</a> · <a href="lean/TidalCamouflage/Support.lean">Sampled support</a> · <a href="lean/TidalCamouflage/Model.lean">Density theorem</a></p></details>
+      <details><summary><span>04</span> Read the shape of the edge</summary>
+        <p>If the weighted density difference grows like <i>Gt<sup>β</sup></i> at small inward depth <i>t</i>, the leading coefficient contains Γ(1 + <i>β</i>). The rate at which the lower bound rises to the true edge reveals <i>β</i>. This rate assumes nonzero <i>G</i> and vanishing relative error.</p>
+        <p><a href="Tidal-Camouflage.pdf#page=6">Resolution · Eq. (16)</a> · <a href="lean/TidalCamouflage/JumpLimit.lean">Leading coefficient</a> · <a href="lean/TidalCamouflage/EdgeOrder.lean">Order of vanishing</a></p></details>
+      <details><summary><span>05</span> Find the core’s sharp limits</summary>
+        <p>A reciprocal interface rational in the angular eigenvalue restricts the inner displacement and slope to a line. If all core response eigenvalues diverge to positive infinity but grow slower than <i>ℓ</i>², this line stays away from exact cancellation at high degree. At either excluded growth scale the paper constructs a cancelling law.</p>
+        <p><a href="Tidal-Camouflage.pdf#page=4">Lemma 3</a> · <a href="lean/TidalCamouflage/Core.lean">Core theorem</a> · <a href="lean/TidalCamouflage/Gap.lean">Exact cancellation</a></p></details>
+    </div>
+    <aside class="limits" id="lean">
+      <h3>What does Lean check?</h3>
+      <p>The proofs take the field equations, regular inner data and normalized exterior modes as inputs. They cover the radius bound, recovery, resolution and the core theorem. The numerical examples use floating-point integration. They make no claim about stellar stability.</p>
+      <p><a href="lean/README.md">Lean proof map</a> · <a href="lean/TidalCamouflage.lean">Library source</a> · <a href="lean/Audit.lean">Axiom audit</a> · <a href="guide/models.py">Reproduce the figures</a></p>
+    </aside>
+  </section>
+  <footer class="row"><div>Jan Vorel · Tidal camouflage</div><div><a href="Tidal-Camouflage.pdf">Paper PDF</a> · <a href="paper/paper.tex">LaTeX</a> · <a href="#content">Back to top ↑</a></div></footer>
+</main>
+</body></html>

@@ -1,0 +1,531 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{155571}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\title{What can a fluid mantle hide from static tides?}
+\author{Jan Vorel}
+\newcommand{\authoremail}{jan.vorel@evolvion.com}
+\date{28 December 2026}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{^{\top}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Love}{\mathcal K}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\topic}[1]{\markright{#1}}
+\makeatletter
+\hypersetup{pdfauthor={\@author},pdftitle={\@title}}
+\renewcommand{\@maketitle}{%
+  \begingroup\centering
+  {\Large\bfseries\@title\par}
+  \medskip
+  \@author\thanks{\href{mailto:\authoremail}{\authoremail}}\par
+  {\small (Dated: \@date)\par}
+  \endgroup}
+\def\ps@paper{%
+  \def\@oddhead{\small\color{ink}\bfseries Tidal camouflage\hfill\normalfont\small\itshape\rightmark}%
+  \def\@oddfoot{\normalfont\hfil\thepage\hfil}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\maketitle
+
+\begin{abstract}
+Moving inward, where do two equal-mass stars first differ in density?
+Given an enclosing sphere, we bound this radius from below using one
+electric Love number per star and an error bar on their difference.
+Exact even multipoles recover the radius despite arbitrarily many sign changes.
+For exact data and a contrast of order $\beta$, the relative gap is
+asymptotic to $(1+\beta)\log(2\ell)/(2\ell)$. At a jump it drops to
+$O(1/\ell)$ given a bound $|\log(y_2/y_1)|\le C/\ell$ on the inner slopes.
+We also consider a core with a finite reciprocal interface rational in the
+angular eigenvalue. If all core response eigenvalues diverge to $+\infty$
+and are $o(\ell^2)$, the core cannot cancel the mantle's tide at high degree.
+\end{abstract}
+
+\section{What the data determine}
+
+We study static tides in four-dimensional general relativity. Use isotropic
+radius $s$ with $s/r\to1$ at infinity and the mass-normalized electric Love
+numbers $\Love_\ell$ of Section~\ref{sec:fluid}. Set $n=2\ell+1$ and
+$\nu=\sqrt{(\ell-1)(\ell+2)}$ for $\ell\ge2$.
+\begin{theorem}[Depth of a density difference]\label{thm:depth}
+Take two regular fluid stars of mass $M$ and a known sphere $s_R$
+enclosing both. Extend densities by zero into vacuum. Suppose they
+differ on a set of positive measure and put
+$s_*=\operatorname{ess\,sup}\{s:\eps_1(s)\ne\eps_2(s)\}$.
+Write $D_\ell=\Love_{\ell,1}-\Love_{\ell,2}$. If
+$|d_\ell-D_\ell|\le\sigma_\ell$, then at every measured degree
+\begin{equation}\label{eq:finite}
+ \boxed{\displaystyle L_\ell=s_R
+ \left(\frac{(|d_\ell|-\sigma_\ell)_+}{W_\ell}\right)^{1/(2\nu)}
+ \le s_* .}
+\end{equation}
+Here $x_+=\max(x,0)$ and the width $W_\ell$ in \eqref{eq:love}
+depends only on $M,s_R,\ell$.
+For any degree set $\cL$ with $\sum_{\ell\in\cL}1/\ell=\infty$,
+\begin{equation}\label{eq:radius}
+ s_*=M\limsup_{\ell\in\cL,\ \ell\to\infty}|D_\ell|^{1/n},
+ \qquad
+ \max_{\ell\in\cL,\ \ell\le N} L_\ell \longrightarrow s_*
+\end{equation}
+where the second assertion holds provided
+$\limsup_{\ell\in\cL,\ \ell\to\infty}\sigma_\ell^{1/n}<s_*/M$.
+If the contrast has one sign just inside $s_*$, any unbounded degree
+set suffices and the first limsup is a limit.
+\end{theorem}
+
+Unequal surface radii give $s_*=\max(s_{f,1},s_{f,2})$ since matter reaches
+the larger surface from within. A buried edge requires a common surface
+$s_f>s_*$. Then $\Love_{\ell,i}^{1/n}\to s_f/M$ \cite{stellar}, so
+$|D_\ell|/\Love_{\ell,i}$ decays exponentially. A fixed fractional error on either
+response can mask the difference and fails the noise condition in \eqref{eq:radius}.
+\begin{theorem}[A core behind a fluid mantle]\label{thm:core}
+Let a fixed mantle run from $s_b$ to the surface $s_R>s_b$ under the
+hypotheses of Sections~\ref{sec:fluid} and~\ref{sec:interface}.
+Then $\Love_\ell>0$ eventually and $\Love_\ell^{1/n}\to s_R/M$.
+Relative to the same mantle clamped at $s_b$, for some $C>0$
+and all sufficiently large $\ell$,
+\begin{equation}\label{eq:band}
+ -C/\nu\ \le\ \frac{\Love_\ell-\Love_{\ell,D}}{(s_b/M)^n}
+ \ \le\ 1+C/\nu .
+\end{equation}
+Every limit in $[0,1]$ occurs for the same mantle as the interface varies.
+\end{theorem}
+
+\lead{Scope}
+The abstract interface permits exact matching at finitely many degrees.
+Its use for elastic solids requires separate justification.
+We adapt \cite{simon,dkn} to fluids with jumps. Lean~4 proofs assume the
+field equations, regular inner data and normalized exterior modes.
+\newpage
+\topic{Fluid and vacuum}
+\section{The fluid equation and the exterior measurement}\label{sec:fluid}
+
+Use geometric units. The areal radius $r$, lapse $N$ and mass $m$ obey
+\[
+ \dd\sigma^2=-N^2\dd t^2+h^{-2}\dd r^2+r^2\dd\Omega^2,\qquad
+ h^2=1-2m/r,\qquad \D=rh\,\partial_r=\partial_{\log s}.
+\]
+The Schwarzschild exterior has $m=M>0$, $N=h$, and $s=r(1+h)^2/4$.
+At the fluid surface $R_f>2M$ take $m(R_f)=M$ and $N(R_f)=h(R_f)$.
+On $0<r_b\le r\le R_f$ assume $N,h,v>0$,
+where $v=\D\log N$. Write $E=4\pi r^2\eps$ and $P_f=4\pi r^2p$.
+The perfect-fluid equations give
+\begin{equation}\label{eq:fluid}
+ m_r=E,\qquad hv=m/r+P_f,\qquad \D p=-(\eps+p)v,\qquad
+ \D v=E+3P_f-(h+v)v .
+\end{equation}
+Pressure is continuous and positive inside, with $p(R_f)=0$. Density is
+bounded, nonnegative and piecewise smooth, absolutely continuous up to
+each phase boundary, with finitely many equilibrium jumps and no surface
+stress. It has positive integral in every inner neighborhood of $R_f$.
+For whole stars assume a regular center with finite central pressure and
+density and $\eps=\eps_c+O(r^2)$ there.
+
+\lead{Continuous tidal data}
+For the static even-parity metric amplitude $H$ in Regge--Wheeler gauge
+put $\rho=rN$, $w=v/\rho$, $X=H/w$ and $q=v^2/\rho$. Primes denote
+$\D$. The reduction of \cite{stellar} gives
+\begin{equation}\label{eq:ode}
+ (qX')'=\nu^2qX,\qquad
+ K=-(\log q)'=3(h+v)-2(E+3P_f)/v,\qquad
+ y'= \nu^2+Ky-y^2,\quad y=X'/X .
+\end{equation}
+Indeed, the coefficients of $H'$ and $H$ in the monic equation
+\cite{hinderer,damour} are $h+v$ and
+$5E+9P_f+(\dd\eps/\dd p)(E+P_f)-4v^2-\ell(\ell+1)$.
+By \eqref{eq:fluid}, $w$ solves it at $\ell=1$. Division gives
+\eqref{eq:ode}. At jumps, including the surface,
+$[rH_r]=[E]H/(hv)$ \cite{matching} and likewise for $w$.
+Here $[\cdot]$ is the outer trace minus the inner trace, and $H,w$
+are continuous. Thus $X,X'$ are continuous. With positive normalization,
+$X\sim C r^{\ell-1}$ at a regular center and $X\sim C(r-2M)^2$ at a
+regular Schwarzschild horizon. In either case \eqref{eq:ode} propagates
+$X,X'>0$ outwards.
+
+\lead{Normalization at infinity}
+Use the horizon-regular and decaying order-two Legendre modes
+$\widehat P,\widehat Q$ for $H$ with unit leading coefficients of
+$(r/M-1)^\ell$ and $(r/M-1)^{-\ell-1}$, respectively. Evaluate the modes and
+their logarithmic slopes for $X$, denoted by $y_{\BH},y_Q$, at the
+matching sphere $R=s_R(1+M/(2s_R))^2$. This sphere may lie outside
+both stars. We have $y_Q<0$ since $\widehat Q/w$ is positive and
+decreasing near infinity
+and \eqref{eq:ode} preserves these signs inwards.
+For $H=a_P\widehat P+a_Q\widehat Q$, put $\Pi_\ell=\widehat P(R)/(2\widehat Q(R))$.
+Continuity at the matching sphere gives
+\begin{equation}\label{eq:love}
+ \Love_\ell=\frac{a_Q}{2a_P}
+  =\Pi_\ell\frac{y_{\BH}-y_R}{y_R-y_Q},\qquad
+ W_\ell=\Pi_\ell\frac{y_{\BH}-y_Q}{-y_Q}>0 .
+\end{equation}
+The width $W_\ell$ is the difference of the responses at $y_R=0$ and
+$y_R=\infty$.
+
+\lead{The exterior scale}
+Set $x=\log(s/M)$, $\lambda=n/2$ and $Z=\sqrt q X=\sqrt\rho H$.
+In vacuum $\rho=M\sinh(x+\log 2)$ and $Z''=(\lambda^2+V)Z$,
+where $V=15M^2/(4\rho^2)$. For $u=e^{\lambda x}Z_Q/\sqrt M\to1$,
+\[
+ -u'(x)=\int_x^\infty e^{-2\lambda(t-x)}V(t)u(t)\,\dd t
+ \quad\Longrightarrow\quad 0\le -u'/u\le V(x)/(2\lambda).
+\]
+Indeed $u>0$, so $u$ decreases. Integrating gives
+$u(x_R)=1+O(\nu^{-1})$ at $x_R=\log(s_R/M)$ and $y_Q=-\nu+O(1)$.
+The Wronskian $Z_P'Z_Q-Z_PZ_Q'=2M\lambda$ follows at infinity, hence
+\[
+ 2\Pi_\ell(y_{\BH}-y_Q)=\frac{2M\lambda}{Z_Q(R)^2}
+  =\frac{n(s_R/M)^n}{u(x_R)^2},\qquad
+ W_\ell=(s_R/M)^n\bigl(1+O(\nu^{-1})\bigr).
+\]
+The bound $y_{\BH}=\nu+O(1)$ from Section~\ref{sec:transfer} then gives
+$2\Pi_\ell=(s_R/M)^n(1+O(\nu^{-1}))$.
+\newpage
+\topic{A bound at every degree}
+\section{Transmission through a common layer}\label{sec:transfer}
+
+In $x=\log(s/s_b)$ let $b=\log(s_R/s_b)>0$ and $V=X'/\nu$.
+Then $X'=\nu V$, $V'=\nu X+KV$. The transfer from $0$ to $b$ satisfies
+\begin{equation}\label{eq:c}
+ T=\begin{pmatrix}A&B\\ C&D\end{pmatrix},\qquad
+ \Delta=\det T=e^{\int_0^b K}=\frac{q(r_b)}{q(R)},\qquad
+ \binom{X(0)}{V(0)}=\binom{c}{1-c},\quad
+ c=\frac{\nu X}{\nu X+X'}\bigg|_{r_b}.
+\end{equation}
+The trace gives $\Delta$. Write $\Love(c)$ for the response and
+$U(c)=\nu V(b)-y_Q X(b)$ for its denominator. Subtraction in \eqref{eq:love} gives
+\begin{equation}\label{eq:exact}
+ \Love(c_1)-\Love(c_2)
+ =\Pi_\ell(y_{\BH}-y_Q)\frac{\nu\Delta(c_1-c_2)}{U(c_1)U(c_2)}.
+\end{equation}
+
+\lead{Proof of \eqref{eq:finite}}
+For $0\le c\le1$, \eqref{eq:ode} gives $X,qX'>0$ at $b$, so
+$U(c)>0$. The range runs from clamped ($c=0$) to free ($c=1$).
+In depth $z=b-x$ the adjoint equations are
+\[
+ \alpha_z=\nu\beta,\qquad\beta_z=\nu\alpha+K(b-z)\beta,\qquad
+ (\alpha(0),\beta(0))=(-y_Q,\nu).
+\]
+The pairing with $(X(b-z),V(b-z))$ is constant, hence
+$(\alpha(b),\beta(b))=(U(1),U(0))$. With $I(z)=2\nu z+\int_0^z K(b-t)\,\dd t$,
+\[
+ (e^{-I}\alpha\beta)_z=\nu e^{-I}(\alpha-\beta)^2\ge0
+ \quad\Longrightarrow\quad U(1)U(0)\ge(-y_Q)\nu\Delta e^{2\nu b}.
+\]
+Thus $\Love(1)-\Love(0)\le W_\ell e^{-2\nu b}$, also at $b=0$ by \eqref{eq:love}.
+Taking $s_b=s_*$ gives a common layer by inward uniqueness in \eqref{eq:fluid}.
+Both inner slopes are positive, so $(|d_\ell|-\sigma_\ell)_+\le|D_\ell|$
+gives \eqref{eq:finite}.
+
+\lead{A bound with interior information}
+For inner slopes $y_i>0$ put $\eta=\nu U(1)/U(0)$.
+Substitute $c_i=\nu/(\nu+y_i)$ and $U(c)=cU(1)+(1-c)U(0)$ in \eqref{eq:exact} to get
+\begin{equation*}\tag{8a}\label{eq:slope}
+ \frac{|D_\ell|}{\Love(1)-\Love(0)}
+ =\frac{\eta|y_2-y_1|}{(\eta+y_1)(\eta+y_2)}
+ \le\frac{|y_2-y_1|}{(\sqrt{y_1}+\sqrt{y_2})^2}
+ =\tanh\!\frac{|\log(y_2/y_1)|}{4}.
+\end{equation*}
+AM--GM is sharp at $\eta=\sqrt{y_1y_2}$. The slopes at $s_*$ are hidden.
+Given $|\log(y_2/y_1)|\le A_0/\nu$ there with $A_0>0$, $\tanh u\le u$ for $u\ge0$
+gives $L_\ell[A_0]:=L_\ell(4\nu/A_0)^{1/(2\nu)}\le s_*$. The data alone give \eqref{eq:finite}.
+
+\lead{Large degrees}
+For a bounded sequence $c=c_\ell$, set
+$(F,G)=e^{-\nu x-\frac12\int_0^x K}(X+V,X-V)$.
+Then $F(0)=1$, $G(0)=2c-1$, $F'=-KG/2$ and $G'=-2\nu G-KF/2$.
+Writing $k=\|K\|_\infty$, we have
+\[
+ |G(x)|\le |2c-1|e^{-2\nu x}+\frac{k}{4\nu}\|F\|_\infty,\qquad
+ \|F-1\|_\infty\le\frac{k|2c-1|}{4\nu}+\frac{bk^2}{8\nu}\|F\|_\infty .
+\]
+Thus $X(b)$ and $V(b)$ both equal $\tfrac12e^{\nu b}\sqrt\Delta(1+O(\nu^{-1}))$
+uniformly for lengths in compact subsets of $(0,\infty)$.
+In particular $y_R=\nu+O(1)$, also for the horizon branch by starting
+on a fixed vacuum interval with $y>0$. Using $n-2\nu=O(\nu^{-1})$
+in \eqref{eq:exact} gives
+\begin{equation}\label{eq:contrast}
+ \Love(c_1)-\Love(c_2)
+   =(s_b/M)^n(c_1-c_2)\bigl(1+O(\nu^{-1})\bigr).
+\end{equation}
+This holds at $b=0$ when both $y_i=\nu+O(1)$, since $c_i=1/2+O(\nu^{-1})$.
+
+\lead{Exact cancellation}
+For $b>0$, put $d=\nu D/B$ and $\delta_\ell=y_{\BH}-d$. For $\delta_\ell\ne0$
+the unique inner slope matching Schwarzschild is
+\begin{equation}\label{eq:tuned}
+ y_*=-\nu A/B-\frac{\nu^2\Delta}{B^2\delta_\ell}
+     =-\nu A/B-\frac{4\nu^2 e^{-2\nu b}}{\delta_\ell}
+                    \bigl(1+O(\nu^{-1})\bigr).
+\end{equation}
+Indeed $y_R=d-\nu^2\Delta/[B^2(y_b+\nu A/B)]$ for $y_b=X'(0)/X(0)$.
+At the pole $-\nu A/B$, $X(b)=0$ and the response is $-\Pi_\ell$.
+Section~\ref{sec:proofs} gives $\delta_\ell>0$ eventually with $\log\delta_\ell=o(\nu)$.
+The distance from the pole is $\exp[-2\nu b+o(\nu)]$.
+\newpage
+\topic{Reciprocal matching}
+\section{Which inner data can a core supply?}\label{sec:interface}
+
+Lau, Leung and Lin \cite{lau} found numerically that a fluid envelope can screen
+a crystalline quark core. We study a class of reciprocal interface laws.
+Write $a=X(r_b)$, $\xi=X'(r_b)$ and $z=(a,\zeta^\top)^\top$ with
+auxiliary values $\zeta$. Assume
+\begin{equation}\label{eq:model}
+ \binom{\xi}{0}=(M_0+P\tr YP)z,\qquad
+ M_0=M_0\tr,\qquad M_0,P\text{ real rational in }t=\nu^2 .
+\end{equation}
+All dimensions are fixed and finite. $Pz$ is the core trace and
+$Y$ maps it to outward flux. The normal points from core to mantle,
+with the positive factor $q(r_b)$ absorbed in the law. Allow arbitrary
+signs in $M_0$ and singular auxiliary blocks. On the physical sequence
+we require only
+\begin{equation}\label{eq:growth}
+ Y=Y\tr,\qquad
+ \lambda_{\min}(Y)\longrightarrow\infty,\qquad
+ \lambda_{\max}(Y)=o(\nu^2).
+\end{equation}
+For example, $Y=\nu L+O(1)$ with $L=L\tr>0$ qualifies.
+Polynomials in the spherical Laplacian and finite algebraic elimination
+give rational dependence.
+\begin{lemma}\label{lem:reflection}
+For all sufficiently large degrees the allowed pairs $(a,\xi)$ form a line with
+$c=\nu a/(\nu a+\xi)$ well defined on its nonzero pairs and
+$|2c-1|\le 1+C/\nu$ for some $C>0$.
+\end{lemma}
+\begin{proof}
+Put $G=M_0+P\tr YP$ and let $e$ select the first coordinate.
+If $\ker G$ contains a vector with $a\ne0$, the line is $\xi=0$ by
+symmetry. Otherwise $e\in\operatorname{ran}G$, and solving $Gz=e$
+fixes $a$ uniquely. This proves the line assertion even at a singular block.
+
+To control its direction, remove the core and write $Uz=(a,Pz)$.
+In the real space of trace and flux pairs consider
+\[
+ \mathcal L_\nu=\{(u,w): u=\nu Uz,\ M_0z=U\tr w\}.
+\]
+Reciprocity gives $u\cdot w'=u'\cdot w$ for any two pairs in this space.
+It has half the ambient dimension. Indeed, the left null space of
+$[M_0,-U\tr]$ is $\ker M_0\cap\ker U$, precisely the freedom in $z$
+for a fixed pair. Thus $(u,w)\mapsto(-w,u)$ maps $\mathcal L_\nu$
+onto its orthogonal complement. The projector onto $\mathcal L_\nu$ has form
+\[
+ \mathcal P_\nu=\begin{pmatrix}A&B\\ B&I-A\end{pmatrix},
+ \qquad A=A\tr,\quad B=B\tr .
+\]
+For large $|\nu|$ the entries are rational in $\nu$. Gaussian elimination
+gives a rational basis $Z$ of columns and
+$\mathcal P_\nu=Z(Z\tr Z)^{-1}Z\tr$.
+Changing the sign of $\nu$ reverses only $u$, so $B$ is odd.
+A bounded odd rational function is $O(\nu^{-1})$ at infinity.
+The core response never enters this continuation.
+
+For a pair fixed by the projector,
+$u\cdot w=u\tr Bu+w\tr Bw$ by the two block equations.
+Apply this identity to $u=\nu(a,\eta)$, $\eta=Pz$, $w=(\xi,-Y\eta)$.
+It gives
+\[
+ |a\xi-\eta\tr Y\eta|\le C_0
+ (a^2+\xi^2/\nu^2+\|\eta\|^2+\|Y\eta\|^2/\nu^2).
+\]
+By \eqref{eq:growth} the last two terms times $C_0$ are at most
+$\eta\tr Y\eta$ eventually. Hence $a\xi\ge-C_0(a^2+\xi^2/\nu^2)$.
+For a nonzero pair, $(\nu a+\xi)^2\ge
+(1-2C_0/\nu)(\nu^2a^2+\xi^2)>0$ at large $\nu$.
+Dividing the analogous upper bound for $(\nu a-\xi)^2$ gives the claim.
+\end{proof}
+
+For finite $y_b=\xi/a$, separating the signs of $\nu+y_b$ gives
+$y_b\ge-C/2$ or $y_b\le-2\nu^2/C$. This excludes a neighborhood of the
+cancellation slope even for singular auxiliary equations.
+\lead{A continuum core}
+Suppose $u\tr Yu$ is the minimum, at $F(0)=u$, of
+$\int_0^L((F')\tr A F'+\nu^2 F\tr B F)\,\dd x$ plus a nonnegative
+quadratic energy at $F(L)$, with $L>0$ fixed and $c_-I\le A,B\le c_+I$
+for $0<c_-\le c_+$. Use a free far end for the lower bound and clamp
+it to zero for the upper bound. Solving $F''=\nu^2F$ then gives
+$c_-\nu\tanh(\nu L)I\le Y\le c_+\nu\coth(\nu L)I$
+without assuming convergence of $Y/\nu$.
+
+\newpage
+\topic{A local inverse formula}
+\section{Where two density profiles first differ}\label{sec:local}
+
+Measure $z=\log(s_0/s)$ from a common state $(r,h,v,p)$. On a short interval
+$[0,a]$, Section~\ref{sec:transfer} gives $y_i=\nu+O(1)$ for a star, the horizon branch or a
+mantle clamped a fixed distance deeper. Put
+\[
+ g(z)=\frac{4\pi r_1(z)^2}{v_1(z)}(\eps_1(z)-\eps_2(z)),\qquad
+ J(z)=\int_0^z |g(u)|\,\dd u,\qquad
+ \Rc_i(z)=\frac{\nu-y_i(z)}{\nu+y_i(z)}=2c_i(z)-1 .
+\]
+We seek a bounded kernel $F$ independent of degree with
+\begin{equation}\label{eq:local}
+ \Rc_1(0)-\Rc_2(0)=\int_0^a e^{-2\nu t}F(t)\,\dd t+O(e^{-2\nu a}),
+ \qquad F(t)=g(t)+O(J(t)).
+\end{equation}
+This preserves the edge even for oscillating contrasts.
+
+\lead{Dependence on the fluid}
+Inward, the equations are
+\[
+ r_z=-rh,\quad h_z=-hv+E+P_f,\quad v_z=(h+v)v-E-3P_f,\quad
+ p_z=v(\eps+p).
+\]
+Local Lipschitz continuity in the state and Gronwall's inequality give
+an $O(J)$ state difference. For
+$B_i=K_i/2$, \eqref{eq:ode} gives $B_2-B_1=g+O(J)$.
+
+\lead{A local Laplace representation}
+Suppress the profile index. The slope equation becomes
+$\Rc_z=2\nu\Rc+B(1-\Rc^2)$. On $z,t\ge0$, $z+t\le a$, solve
+\begin{equation}\label{eq:kernel}
+ A(z,t)=-B(z+t)+\int_0^t B(z+u)(A*A)(z+u,t-u)\,\dd u ,
+\end{equation}
+where $*$ denotes convolution in the second variable from zero.
+On the ball $\|A\|_\infty\le 2\|B\|_\infty+1$ of bounded Borel functions, the integral
+and its Lipschitz constant are $O(a^2)$, giving a contraction for small $a$.
+
+Extend $A$ by zero off the triangle and put
+$T(z)=\int_0^\infty e^{-2\nu t}A(z,t)\,\dd t$.
+Taking the transform of \eqref{eq:kernel} yields
+\[
+ T(z)=\int_z^a e^{-2\nu(u-z)}B(u)(T(u)^2-1)\,\dd u
+          +O(e^{-2\nu(a-z)}).
+\]
+The bounded convolution tail starts at $a-u$. For $\Rc$ the error term is
+$e^{-2\nu(a-z)}\Rc(a)$. Gronwall applied to $e^{2\nu(a-z)}|T-\Rc|$ gives the representation
+with $F(t)=A_1(0,t)-A_2(0,t)$.
+
+\lead{Control of the remainder}
+For $d\le a$ write $H=\int_0^d|B_1-B_2|$ and
+$D=\sup_{z\le d}\int_0^{d-z}|A_1(z,t)-A_2(z,t)|\,\dd t$.
+The two convolutions differ by at most $C D$ on $z+t\le d$.
+Subtracting \eqref{eq:kernel} there gives
+\[
+ |A_1-A_2+(B_1-B_2)(z+t)|\le C d(H+D),\qquad
+ D\le H+C d^2(H+D).
+\]
+Hence $D=O(H)$ uniformly. Setting $z=0$, $d=t$ and using
+$H=O(J(t))$ proves \eqref{eq:local}.
+
+\lead{A buried jump}
+For $R=4M$, split at $r/R=1/4,1/2$. In units of $3M/(4\pi R^3)$ the
+nonincreasing densities $(16,16,8)/9$ and $(44,12,8)/9$ give $m(R/2)=2M/9$
+and a common mantle. With exact data, $\tau=2\nu$ and $A_0=1$, \texttt{checks/density.py} gives
+\[
+\begin{array}{c|rrrr|c}
+ \ell &20 &80 &320 &640 &\text{limit}\\ \hline
+ L_\ell/M&1.105365&1.201749&1.235800&1.242726&1.251058\\
+ L_\ell[1]/M&1.231065&1.245640&1.249674&1.250363&1.251058\\
+ 4\nu D_\ell/(s_*/M)^n&0.608873&0.517992&0.497125&0.493715&0.490324\\
+ \tau\log(s_*/L_\ell)-\log\tau&1.351875&1.391714&1.402263&1.404046&1.405835
+\end{array}
+\]
+Numerically the sampled slopes satisfy the prior. The relative difference
+$|D_\ell|/\Love_{\ell,1}$ falls from $1.39\%$ at $\ell=2$ to $2.62\times10^{-16}$ at $\ell=20$.
+\newpage
+\topic{Radius recovery and sharpness}
+\section{Reading the two radii}\label{sec:proofs}
+
+\lead{Recovery in Theorem~\ref{thm:depth}}
+Set $s_0=s_*$ and $\tau=2\nu$. If $F$ vanished a.e.\ near zero,
+\eqref{eq:local} would give $J'\le CJ$ there, forcing $J=0$ and contradicting
+the definition of $s_*$.
+
+Extend $F$ by zero. The Laplace support theorem
+\cite[Thm.~1.16]{mihai} gives $\limsup|\widehat F(\tau)|^{1/\tau}=1$
+along positive samples with gaps at least one and divergent reciprocal sum.
+Our samples qualify since $\dd\nu/\dd\ell=n/(2\nu)>1$ and $\tau\sim n$.
+The exponential error in \eqref{eq:local} preserves this limsup.
+Now $2(c_1-c_2)=\Rc_1(0)-\Rc_2(0)$, so \eqref{eq:contrast}
+gives the first part of \eqref{eq:radius}.
+
+For $Z_\ell=(|d_\ell|-\sigma_\ell)_+$ we have
+$Z_\ell\le|D_\ell|\le Z_\ell+2\sigma_\ell$. The noise hypothesis preserves the root limsup.
+Thus $W_\ell^{1/n}\to s_R/M$ gives $\limsup L_\ell=s_*$ and \eqref{eq:finite} gives convergence of
+the maxima. At the threshold $d_\ell=0$, $\sigma_\ell=|D_\ell|$ gives only zero bounds.
+
+If $g$ has one sign a.e.\ on $[0,a]$, use
+$\int_0^a e^{-\tau t}J(t)\,\dd t\le
+\tau^{-1}\int_0^a e^{-\tau t}|g(t)|\,\dd t$.
+The last integral is at least $e^{-\tau\eta}J(\eta)$ for $0<\eta<a$.
+Letting $\eta\downarrow0$ gives the ordinary limit and
+\begin{equation}\label{eq:ordered}
+ \frac{D_\ell}{(s_*/M)^n}
+   =\frac12\int_0^a e^{-\tau t}g(t)\,\dd t\,(1+O(\nu^{-1})).
+\end{equation}
+At a jump $4\nu D_\ell/(s_*/M)^n\to g(0+)$.\hfill\qedsymbol
+
+\lead{Resolution}
+If $g(t)\sim Gt^\beta$, $G\ne0$, $\beta\ge0$, rescaling \eqref{eq:ordered} gives
+$D_\ell/(s_*/M)^n\sim C\tau^{-1-\beta}$, $C=G\Gamma(1+\beta)/2$.
+For $\sigma_\ell=o(|D_\ell|)$ we have $Z_\ell\sim|D_\ell|$, so \eqref{eq:finite}
+and $n-\tau=o(1)$ give
+\begin{equation}\label{eq:resolution}
+ \tau\log(s_*/L_\ell)=(1+\beta)\log\tau-\log|C|+o(1).
+\end{equation}
+Hence $2\ell(1-L_\ell/s_*)/\log(2\ell)\to1+\beta$.
+At a jump, \eqref{eq:contrast} and \eqref{eq:ordered} give $y_2-y_1\to G$.
+The factor in \eqref{eq:slope} is then $\sim |G|/(4\nu)$.
+With the slope prior, $\tau\log(s_*/L_\ell[A_0])\to\log(A_0/|G|)$,
+an $O(1/\ell)$ gap.
+
+\lead{Proof of Theorem~\ref{thm:core}}
+Compare the clamped mantle with Schwarzschild at $s_0=s_R$.
+Since $\Rc_1(0)-\Rc_2(0)=2\nu\delta_\ell/
+[(\nu+d)(\nu+y_{\BH})]$, the same one-sign estimate gives
+\[
+ \delta_\ell=2\nu\int_0^a e^{-2\nu t}\frac{4\pi r(t)^2\eps(t)}{v(t)}
+ \,\dd t\,(1+O(\nu^{-1})),\qquad
+ \Love_{\ell,D}\sim(s_R/M)^n\frac{\delta_\ell}{4\nu}.
+\]
+Thus $\delta_\ell$ is eventually positive with $\log\delta_\ell=o(\nu)$.
+Hence $y_*/\nu\to-1$ in \eqref{eq:tuned}. Lemma~\ref{lem:reflection} bounds $c$ between $-O(\nu^{-1})$ and
+$1+O(\nu^{-1})$. Equation~\eqref{eq:contrast} gives \eqref{eq:band},
+exponentially smaller than the clamped signal in relative terms.
+For $Y=\nu$, $M_0=0$ and $P=\sqrt\alpha$, $\alpha\ge0$, one has
+$c=1/(1+\alpha)$. Taking $P=0$, $M_0=t$ gives the limit zero.\hfill\qedsymbol
+
+\lead{Sharp endpoints}
+Both conditions in \eqref{eq:growth} are sharp. With $P=1$,
+$M_0=-t$, the choice $Y=t+y_*\sim t$ gives the tuned slope
+\eqref{eq:tuned}. With $P=(0,1)$,
+$M_0=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ and
+$Y=1-1/y_*\to1$, elimination gives $\xi=-a/(Y-1)=y_*a$.
+Both choices of $Y$ are eventually positive. Any finite list of finite
+$y_*$ can be interpolated in $t$ with $P=0$. Stability is a separate question.
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{stellar} J.~Vorel, \emph{Recovering a Relativistic Star from Its Tidal Love Numbers},
+\href{https://github.com/Evolvion/Stellar-Reconstruction/blob/main/Stellar-Reconstruction.pdf}{preprint} (2026).
+\bibitem{simon} B.~Simon, \href{https://doi.org/10.2307/121061}{Ann. Math. \textbf{150}, 1029 (1999)}.
+\bibitem{dkn} T.~Daud\'e, N.~Kamran and F.~Nicoleau,
+\href{https://doi.org/10.1007/s12220-019-00326-9}{J. Geom. Anal. \textbf{31}, 1821 (2021)}.
+\bibitem{hinderer} T.~Hinderer, Astrophys. J. \href{https://doi.org/10.1086/533487}{\textbf{677}, 1216 (2008)}, \href{https://doi.org/10.1088/0004-637X/697/1/964}{erratum \textbf{697}, 964 (2009)}.
+\bibitem{damour} T.~Damour and A.~Nagar, \href{https://doi.org/10.1103/PhysRevD.80.084035}{Phys. Rev. D \textbf{80}, 084035 (2009)}.
+\bibitem{matching} E.~Aranguren and R.~Vera, \href{https://doi.org/10.1007/s10714-024-03237-5}{Gen. Relativ. Gravit. \textbf{56}, 50 (2024)}.
+\bibitem{lau} S.~Y.~Lau, P.~T.~Leung and L.-M.~Lin,
+\href{https://doi.org/10.1103/PhysRevD.99.023018}{Phys. Rev. D \textbf{99}, 023018 (2019)}.
+\bibitem{mihai} C.~Mihai, \href{https://repository.lsu.edu/gradschool_dissertations/3941/}{\emph{Asymptotic Laplace Transforms}},
+Ph.D. thesis, Louisiana State University (2004).
+\end{thebibliography}
+\endgroup
+\end{document}
