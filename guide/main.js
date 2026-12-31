@@ -298,8 +298,8 @@
   const css = document.createElement('link'), js = document.createElement('script')
   css.id = 'evg-assets'
   css.rel = 'stylesheet'
-  css.href = 'guide/evolvion.css?v=4952b47223b1'
-  js.src = 'guide/evolvion.js?v=4952b47223b1'
+  css.href = 'guide/evolvion.css?v=d0d5f398409e'
+  js.src = 'guide/evolvion.js?v=d0d5f398409e'
   document.head.append(css, js)
 })()
 /* End Evolvion guide interface */

@@ -6,7 +6,7 @@
     const volumeSet = papers.length > 1
     const here = location.pathname.split('/').pop() || 'index.html'
     const home = here === 'index.html'
-    const reader = /^paper-i{1,3}\.html$/.test(here)
+    const volumeExample = /^paper-i{1,3}\.html$/.test(here)
     const lean = here === 'lean.html'
     const single = id === 'tidal-camouflage'
     const standalone = id === 'graviton-dynamics'
@@ -45,7 +45,7 @@
     const summary = make('summary', '', 'Sections')
     const sections = make('div', 'eg-menu')
     const more = make('div', 'eg-more')
-    const pub = papers.find((p) => p.page === here)
+    const pub = papers.find((p) => p.page === here || p.article === here)
     let paper = pub || papers[0]
     const homeLink = link(edition.title, 'index.html', 'eg-home')
     const pages = make('nav', 'eg-pages', null, { 'aria-label': 'Paper guide' })
@@ -112,19 +112,19 @@
     const inProof = () => lean || (home && ['proof', 'lean', 'review', 'scope'].includes(hashPart()))
     function activeLinks() {
       if (volumeSet && !pub && lean && location.hash) {
-        const dest = all('.nav-group a[data-full]').find((a) => a.hash === location.hash)
+        const dest = all('.nav-group a[href^="#"]').find((a) => a.hash === location.hash)
         const book = dest?.closest('[data-book]')?.dataset.book
         paper = papers.find((p) => p.volume === book) || paper
       }
       const root = home ? '' : 'index.html'
-      const p = Number(/^#p(\d+)$/.exec(location.hash)?.[1]) || 1
-      const isRead = volumeSet ? reader && /^#p\d+$/.test(location.hash) : !home && !lean
+      const isRead = !home && !volumeExample && !lean
       const isSupplement = here === 'supplement.html' && paper.supplement
-      pdf.href = pageFor(isSupplement ? paper.supplement : paper.url) + (reader && isRead ? '#page=' + p : '')
+      pdf.href = pageFor(isSupplement ? paper.supplement : paper.url)
       pdf.setAttribute('aria-label', (isSupplement ? 'Supplement PDF' : 'PDF') + ' · ' + paper.title)
+      read.href = paper.article
       if (volumeSet) {
-        explore.href = reader ? '#eg-example' : home ? '#eg-example' : paper.page
-        read.href = (reader ? '' : paper.page) + '#p' + (reader ? p : 1)
+        proof.href = lean ? 'lean.html' : paper.proof
+        explore.href = volumeExample || home ? '#eg-example' : paper.page
       } else {
         explore.href = home
           ? splitView
@@ -133,13 +133,7 @@
               : '#star'
             : '#eg-example'
           : 'index.html'
-        read.href = single || standalone ? pageFor(paper.url) + '#page=1' : 'letter.html'
-        if (single || standalone) {
-          read.target = '_blank'
-          read.rel = 'noopener'
-        }
-        if (splitView || single) proof.href = root + '#proof'
-        if (standalone) proof.href = root + '#scope'
+        if (splitView || single || standalone) proof.href = root + '#proof'
       }
       for (const a of [explore, read, proof]) a.removeAttribute('aria-current')
       const current = inProof() ? proof : isRead ? read : explore
@@ -148,15 +142,6 @@
     }
     activeLinks()
     addEventListener('hashchange', activeLinks)
-    if (reader) {
-      read.addEventListener('click', () =>
-        requestAnimationFrame(() => {
-          $('.viewer')?.scrollIntoView({ block: 'start' })
-        }),
-      )
-      if (/^#p\d+$/.test(location.hash))
-        requestAnimationFrame(() => $('.viewer')?.scrollIntoView({ block: 'start' }))
-    }
     function showText(value, label) {
       const host = $('dialog[open]') || document.body
       const panel = make('dialog', 'eg-ui eg-dialog eg-manual', null, { 'aria-label': label })
@@ -385,8 +370,8 @@
     const fmt = (n, d = 2) =>
       Number(n).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d })
     const helpers = { $, all, text, bind, switches, memory, get, number, fmt, github, paper, pageFor }
-    const exampleId = reader ? paper.id : id
-    const demo = (home || reader) && examples[exampleId]
+    const exampleId = volumeExample ? paper.id : id
+    const demo = (home || volumeExample) && examples[exampleId]
     const archive = () =>
       github
         ? 'https://evolvion.github.io/' + paper.repository.split('/').at(-1) + '/'
@@ -461,7 +446,7 @@
             ? 'Paper ' + paper.volume + ' · Worked example'
             : (paper.revised ? 'Revised preprint' : 'Preprint') + ' · ' + dateFor(paper)),
       )
-      const question = make(reader ? 'h2' : 'h1', 'eg-question')
+      const question = make('h1', 'eg-question')
       const [plain, accent] = spec.question.split('|')
       question.append(plain)
       if (accent) question.append(make('em', '', accent))
@@ -471,10 +456,6 @@
       function addSource(title, url) {
         if (!url) return
         const a = link(title, url)
-        if (reader && /^#p\d+$/.test(url))
-          a.addEventListener('click', () =>
-            requestAnimationFrame(() => $('.viewer').scrollIntoView({ block: 'start' })),
-          )
         sources.append(a)
       }
       for (const [label, dest] of spec.links || [])
@@ -607,13 +588,7 @@
         story.append(sources, extra)
       } else {
         const jump = spec.jump ? link(spec.jump[0], spec.jump[1], 'eg-jump') : null
-        if (jump) {
-          if (reader)
-            jump.addEventListener('click', () =>
-              requestAnimationFrame(() => $('.viewer')?.scrollIntoView({ block: 'start' })),
-            )
-          actions.append(jump)
-        }
+        if (jump) actions.append(jump)
         actions.append(reset, share)
         lab.append(live, actions)
         story.append(sources, extra)
@@ -621,7 +596,7 @@
       }
       if (spec.compact) example.classList.add('eg-compact')
       if (spec.decorate) spec.decorate({ example, story, lab, live, extra, make, link, button, schedule })
-      if (reader) example.classList.add('eg-volume')
+      if (volumeExample) example.classList.add('eg-volume')
       if (history.state?.egExample) apply(history.state.egExample, true)
       else restore(initialURL)
       render()
@@ -745,7 +720,8 @@
       "doi": "10.5281/zenodo.25702532",
       "url": "Tidal-Camouflage.pdf",
       "repository": "https://github.com/Evolvion/Tidal-Camouflage",
-      "page": "index.html"
+      "page": "index.html",
+      "article": "letter.html"
     }
   ],
   "github": true
@@ -759,7 +735,7 @@
       intro: 'main > .intro',
       question: 'What can a fluid |mantle hide?',
       answer:
-        'A difference in one tidal response limits how far a common outer layer can extend. The positive bound disappears if the measurement error includes zero.',
+        'For two equal-mass stars inside a known sphere, one tidal measurement per star can limit how deep their common layer extends. The bound vanishes if the interval for the difference includes zero.',
       controls: [
         [
           'Error relative to the measured difference',
@@ -784,7 +760,8 @@
       listen: '[data-degree], #reset, #profile',
       observe: '#lower',
       links: [
-        ['Theorem 1 · p. 1', 1],
+        ['Theorem 1', 'letter.html#thm-depth'],
+        ['PDF p. 1', 1],
         ['Proof steps', '#proof'],
         ['Lean sources', '#lean'],
       ],
